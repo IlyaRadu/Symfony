@@ -1,0 +1,13 @@
+{# empty Twig template #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Index{% endblock %}
+
+{% block body %}
+<h1>Zone Admin</h1>
+<ul>
+    <li><a href="{{ path('admin_formations') }}">Gérer les formations</a></li>
+    <li><a href="{{ path('admin_playlists') }}">Gérer les playlists</a></li>
+    <li><a href="{{ path('admin_categories') }}">Gérer les catégories</a></li>
+</ul>
+{% endblock %}

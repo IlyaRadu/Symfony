@@ -1,0 +1,23 @@
+{# empty Twig template #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Playlists{% endblock %}
+
+{% block body %}
+<h1>Gestion des playlists</h1>
+<table summary="Tableau de playlists" aria-label="Liste playlists">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Nb formations</th>
+    </tr>
+    {% for playlist in playlists %}
+    <tr>
+        <td>{{ playlist.id }}</td>
+        <td>{{ playlist.name }}</td>
+        <td>{{ playlist.formations|length }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ path('admin_index') }}">Retour Admin</a>
+{% endblock %}

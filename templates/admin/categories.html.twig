@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Catégories{% endblock %}
+
+{% block body %}
+<h1>Gestion des catégories</h1>
+<table summary="Tableau de categories" aria-label="Liste catégories">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+    </tr>
+    {% for cat in categories %}
+    <tr>
+        <td>{{ cat.id }}</td>
+        <td>{{ cat.name }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ path('admin_index') }}">Retour Admin</a>
+{% endblock %}
