@@ -5,17 +5,28 @@
 
 {% block body %}
 <h1>Gestion des playlists</h1>
+<p>
+    <a class="btn btn-primary" href="{{ path('admin_playlists_new') }}">Ajouter une playlist</a>
+</p>
 <table summary="Tableau de playlists" aria-label="Liste playlists">
     <tr>
         <th>ID</th>
         <th>Name</th>
         <th>Nb formations</th>
+        <th>Actions</th>
     </tr>
     {% for playlist in playlists %}
     <tr>
         <td>{{ playlist.id }}</td>
         <td>{{ playlist.name }}</td>
-        <td>{{ playlist.formations|length }}</td>
+        <td>{{ playlist.nbFormations }}</td>
+        <td class="text-nowrap">
+            <a class="btn btn-sm btn-secondary" href="{{ path('admin_playlists_edit', {id: playlist.id}) }}">Modifier</a>
+            <form method="post" action="{{ path('admin_playlists_delete', {id: playlist.id}) }}" style="display:inline-block" onsubmit="return confirm('Supprimer cette playlist ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete_playlist_' ~ playlist.id) }}">
+                <button class="btn btn-sm btn-danger" type="submit">Supprimer</button>
+            </form>
+        </td>
     </tr>
     {% endfor %}
 </table>

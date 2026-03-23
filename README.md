@@ -77,10 +77,40 @@ Remarques :
 Les clés primaires des entités sont en auto-incrémentation.<br>
 Le chemin des images (des 2 tailles) n'est pas mémorisé dans la BDD car il peut être fabriqué de la façon suivante :<br>
 "https://i.ytimg.com/vi/" suivi de, soit "/default.jpg" (pour la miniature), soit "/hqdefault.jpg" (pour l'image plus grande de la page d'accueil).
-## Test de l'application en local
-- Vérifier que Composer, Git et Wamserver (ou équivalent) sont installés sur l'ordinateur.
-- Télécharger le code et le dézipper dans www de Wampserver (ou dossier équivalent) puis renommer le dossier en "mediatekformation".<br>
-- Ouvrir une fenêtre de commandes en mode admin, se positionner dans le dossier du projet et taper "composer install" pour reconstituer le dossier vendor.<br>
-- Dans phpMyAdmin, se connecter à MySQL en root sans mot de passe et créer la BDD 'mediatekformation'.<br>
-- Récupérer le fichier mediatekformation.sql en racine du projet et l'utiliser pour remplir la BDD (si vous voulez mettre un login/pwd d'accès, il faut créer un utilisateur, lui donner les droits sur la BDD et il faut le préciser dans le fichier ".env" en racine du projet).<br>
-- De préférence, ouvrir l'application dans un IDE professionnel. L'adresse pour la lancer est : http://localhost/mediatekformation/public/index.php<br>
+## Lancer l'application en local
+### Prérequis
+- PHP 8.1+
+- Composer
+- MySQL 8+
+
+### Installation
+1. Installer les dépendances :
+	- `composer install`
+2. Configurer la base dans `.env` :
+	- `DATABASE_URL="mysql://root:@127.0.0.1:3306/mediatekformation"`
+
+### Base de données
+Créer la base et importer le dump :
+- `CREATE DATABASE mediatekformation CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+- `mysql -u root mediatekformation < mediatekformation.sql`
+
+Appliquer la migration de l'utilisateur admin :
+- `php bin/console doctrine:migrations:migrate`
+
+### Lancer le serveur
+- `php -S 127.0.0.1:8000 -t public`
+- URL : http://127.0.0.1:8000
+
+### Accès admin
+- URL : http://127.0.0.1:8000/admin
+- Login : `admin@mediatekformation.local`
+- Mot de passe : `admin123`
+
+### Tests
+- `php bin/phpunit`
+
+## Fonctionnalités principales
+- Front-office complet (accueil, formations, playlists, détail, CGU)
+- Back-office CRUD (formations, playlists, catégories)
+- Authentification admin via formulaire
+- Tri/filtre et affichage du nombre de formations par playlist
